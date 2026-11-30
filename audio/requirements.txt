@@ -1,0 +1,4 @@
+kittenml==0.9.8
+transformers==4.57.6
+diffusers==0.39.0
+faster-whisper==1.2.1

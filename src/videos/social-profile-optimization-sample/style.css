@@ -1,0 +1,26 @@
+.social-optimization-sample .social-profile--mobile {
+  font-size: 25.5px;
+}
+
+.social-optimization-sample .social-profile[data-platform="facebook"] {
+  --profile-cover-height: 4.5em;
+}
+
+.social-optimization-sample .social-profile__highlights {
+  padding-bottom: .5em;
+}
+
+.social-optimization-sample .social-profile__highlights img {
+  width: 2.4em;
+  height: 2.4em;
+}
+
+.social-optimization-sample .social-profile--gallery .social-profile__item figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

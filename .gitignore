@@ -1,0 +1,8 @@
+node_modules/
+out/
+build/
+.remotion/
+/.narration/
+/.narration-venv/
+/.reference-browser/
+/audio/__pycache__/

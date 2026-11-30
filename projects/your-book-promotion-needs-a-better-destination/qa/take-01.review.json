@@ -1,0 +1,137 @@
+{
+  "script": "projects\\your-book-promotion-needs-a-better-destination\\narration.txt",
+  "seed": 42,
+  "requested_seed": 42,
+  "generation_attempts": [
+    {
+      "reason": "default",
+      "seed": 42,
+      "transcript_edit_count": 0
+    }
+  ],
+  "selected_attempt": 1,
+  "language_override": "en",
+  "voice": "Ink Explainer",
+  "preview_line": null,
+  "automatic_cues_enabled": true,
+  "pronunciations_applied": {},
+  "automatic_pronunciations": {},
+  "automatic_expression": [
+    {
+      "line": 1,
+      "emphasis": "potential readers",
+      "cue": "question"
+    }
+  ],
+  "automatic_expression_applied": true,
+  "script_segments": [
+    {
+      "first_line": 1,
+      "last_line": 15,
+      "prompt": "You might be promoting your book regularly, but where are you sending your (((potential readers)))?\n\nImagine someone discovers your book on Instagram. They're interested, so they visit your profile.\n\nBut your bio is unclear, your book link is difficult to find, and there's no obvious next step.\n\nYou've created interest, but you've made it harder for that interest to turn into a sale.\n\nInstead, create a simple reader journey.\n\nAn engaging social media post, a clear author profile, a dedicated book landing page, and an easy way to purchase.\n\nBefore publishing your next promotional post, review the journey your readers will take.\n\nGood book marketing isn't just about getting discovered. It's about making the next step easy.",
+      "pause_after_ms": null
+    }
+  ],
+  "reference": {
+    "language": "en",
+    "duration_seconds": 15.25,
+    "tokens": 49,
+    "speech_tokens_per_minute": 222.1,
+    "pause_count": 7,
+    "median_pause_ms": 240,
+    "median_sentence_pause_ms": 240,
+    "pitch": {
+      "median_hz": 151.2,
+      "range_semitones": 14.9
+    }
+  },
+  "take_before_matching": {
+    "language": "en",
+    "duration_seconds": 51.98,
+    "tokens": 117,
+    "speech_tokens_per_minute": 165.7,
+    "pause_count": 18,
+    "median_pause_ms": 440,
+    "median_sentence_pause_ms": 590,
+    "pitch": {
+      "median_hz": 147.7,
+      "range_semitones": 17.3
+    }
+  },
+  "take": {
+    "language": "en",
+    "duration_seconds": 47.668,
+    "tokens": 117,
+    "speech_tokens_per_minute": 175.9,
+    "pause_count": 18,
+    "median_pause_ms": 360,
+    "median_sentence_pause_ms": 480,
+    "pitch": {
+      "median_hz": 146.0,
+      "range_semitones": 15.6
+    }
+  },
+  "suggested_tempo": 1.06,
+  "applied_tempo": 1.06,
+  "default_join_pause_ms": 240,
+  "model_chunk_gap_ms": 240,
+  "sentence_pause_trims": [
+    {
+      "after_word": "readers?",
+      "start_ms": 5932,
+      "removed_ms": 180
+    },
+    {
+      "after_word": "Instagram.",
+      "start_ms": 9550,
+      "removed_ms": 125
+    },
+    {
+      "after_word": "profile.",
+      "start_ms": 12668,
+      "removed_ms": 180
+    },
+    {
+      "after_word": "unclear.",
+      "start_ms": 15010,
+      "removed_ms": 125
+    },
+    {
+      "after_word": "step.",
+      "start_ms": 20012,
+      "removed_ms": 120
+    },
+    {
+      "after_word": "sale.",
+      "start_ms": 25108,
+      "removed_ms": 180
+    },
+    {
+      "after_word": "purchase.",
+      "start_ms": 35938,
+      "removed_ms": 180
+    },
+    {
+      "after_word": "take.",
+      "start_ms": 42138,
+      "removed_ms": 180
+    },
+    {
+      "after_word": "discovered.",
+      "start_ms": 46020,
+      "removed_ms": 95
+    }
+  ],
+  "matching_enabled": true,
+  "heard": "You might be promoting your book regularly, but where are you sending your potential readers? Imagine someone discovers your book on Instagram. They're interested, so they visit your profile. But your bio is unclear, your book link is difficult to find, and there's no obvious next step. You've created interest, but you've made it harder for that interest to turn into a sale. Instead, create a simple reader journey, an engaging social media post, a clear author profile, a dedicated book landing page, and an easy way to purchase. Before publishing your next promotional post, review the journey your readers will take. Good book marketing isn't just about getting discovered. It's about making the next step easy.",
+  "transcript_check": {
+    "expected_words": 117,
+    "heard_words": 117,
+    "edit_count": 0,
+    "word_error_rate": 0.0,
+    "differences": []
+  },
+  "listening_review": [
+    "Listen to the directed lines to confirm the intended emphasis or emotion."
+  ]
+}

@@ -1,0 +1,60 @@
+.destination-instagram .social-profile--mobile[data-platform="instagram"] {
+  --profile-avatar-size: 3.15em;
+  font-size: 37px;
+}
+
+.destination-instagram .social-profile__toolbar {
+  min-height: 2.45em;
+}
+
+.destination-instagram .social-profile__identity {
+  padding-block: .55em .62em;
+  row-gap: .23em;
+}
+
+.destination-instagram .social-profile__about {
+  font-size: 1em;
+  line-height: 1.22;
+}
+
+.destination-instagram .social-profile__actions {
+  margin-top: .12em;
+}
+
+.destination-instagram .social-profile__action {
+  height: 1.65em;
+}
+
+.destination-instagram .social-profile__highlights {
+  padding-block: .22em .33em;
+}
+
+.destination-instagram .social-profile__highlights img {
+  width: 1.85em;
+  height: 1.85em;
+}
+
+.destination-instagram .social-profile__highlights figure:first-child img {
+  object-position: center bottom;
+}
+
+.destination-instagram .social-profile__tabs {
+  --remocn-tabs-height: 2.15em;
+}
+
+.destination-instagram .social-profile__body {
+  padding-top: .3em;
+}
+
+.destination-instagram .social-profile__media-image img {
+  object-position: center top;
+}
+
+.destination-instagram .social-profile__item:first-child .social-profile__media-image img {
+  background: #1c373b;
+  object-fit: contain;
+}
+
+.destination-instagram .social-profile__dock {
+  padding-block: .44em;
+}

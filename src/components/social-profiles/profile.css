@@ -1,0 +1,757 @@
+.social-profile-container {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.social-profile {
+  --profile-ink: #222933;
+  --profile-muted: #52606a;
+  --profile-line: #dedfdc;
+  --profile-paper: #fffefa;
+  --profile-radius: 1em;
+  --profile-gutter: 1.35em;
+  --profile-avatar-size: 5.5em;
+  --profile-cover-height: 7.45em;
+  --profile-grid-gap: .55em;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #cbd0d0;
+  color: var(--profile-ink);
+  font-size: clamp(12px, 1.55cqw, 25px);
+  line-height: 1.32;
+}
+
+.social-profile--mobile {
+  --profile-gutter: .88em;
+  --profile-avatar-size: 3.65em;
+  --profile-cover-height: 5.75em;
+  --profile-grid-gap: .3em;
+  font-size: clamp(13px, 3.65cqw, 30px);
+}
+
+.social-profile :is(h2, h3, p, dl, dd, figure) {
+  margin: 0;
+}
+
+.social-profile__toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: .85em;
+  min-height: 3.15em;
+  padding: .42em var(--profile-gutter);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--profile-line);
+  background: color-mix(in srgb, var(--profile-tint) 28%, var(--profile-paper));
+}
+
+.social-profile__toolbar--centered {
+  display: grid;
+  grid-template-columns: 2.3em minmax(0, 1fr) 2.3em;
+  text-align: center;
+  gap: .25em;
+}
+
+.social-profile__toolbar--inner {
+  min-height: 2.5em;
+  background: var(--profile-paper);
+}
+
+.social-profile__wordmark {
+  color: var(--profile-accent);
+  font-size: 1.1em;
+  font-weight: 780;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+
+.social-profile__search {
+  position: relative;
+  height: 1.85em;
+  flex: 0 1 15em;
+  min-width: 4em;
+  margin-inline: .22em auto;
+}
+
+.social-profile__search-input {
+  height: 100% !important;
+  box-sizing: border-box;
+  font-size: .77em !important;
+}
+
+.social-profile__search-input > span {
+  left: 2.2em !important;
+}
+
+.social-profile__search > svg {
+  position: absolute;
+  left: .55em;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--profile-muted);
+}
+
+.social-profile__toolbar-nav,
+.social-profile__toolbar-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .64em;
+  margin-inline-start: auto;
+}
+
+.social-profile__nav-icon {
+  display: block;
+  width: 1.02em;
+  height: 1.02em;
+  flex: none;
+}
+
+.social-profile__toolbar-tools .social-profile__nav-icon {
+  width: .84em;
+  height: .84em;
+}
+
+.social-profile__nav-item {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  color: var(--profile-muted);
+}
+
+.social-profile__nav-item[data-active="true"] {
+  color: var(--profile-accent);
+  font-weight: 700;
+}
+
+.social-profile__toolbar-nav .social-profile__nav-item {
+  padding: .35em;
+}
+
+.social-profile__toolbar-nav .social-profile__nav-label,
+.social-profile[data-platform="instagram"] .social-profile__dock .social-profile__nav-label,
+.social-profile--feed .social-profile__dock .social-profile__nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.social-profile--desktop[data-platform="linkedin"] .social-profile__toolbar-nav .social-profile__nav-item {
+  flex-direction: column;
+  gap: .22em;
+  padding: 0 .18em;
+}
+
+.social-profile--desktop[data-platform="linkedin"] .social-profile__toolbar-nav .social-profile__nav-label {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  font-size: .63em;
+  white-space: nowrap;
+}
+
+.social-profile__rail {
+  display: flex;
+  flex-direction: column;
+  gap: .38em;
+  min-height: 100%;
+  padding: .8em .63em;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--profile-tint) 17%, var(--profile-paper));
+}
+
+.social-profile__rail > .social-profile__wordmark {
+  padding: .18em .5em .6em;
+}
+
+.social-profile__rail .social-profile__nav-item {
+  min-height: 2.28em;
+  padding-inline: .66em;
+  border: 1px solid transparent;
+  border-radius: .37em;
+  font-size: .87em;
+}
+
+.social-profile__rail .social-profile__nav-item[data-active="true"] {
+  border-color: var(--profile-tint);
+  background: color-mix(in srgb, var(--profile-tint) 65%, var(--profile-paper));
+}
+
+.social-profile__nav-label {
+  overflow-wrap: anywhere;
+}
+
+.social-profile__viewport {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.social-profile__dock {
+  display: flex;
+  flex: none;
+  justify-content: space-around;
+  align-items: center;
+  gap: .1em;
+  padding: .61em .36em;
+  border-top: 1px solid var(--profile-line);
+  background: color-mix(in srgb, var(--profile-tint) 28%, var(--profile-paper));
+}
+
+.social-profile__dock .social-profile__nav-item {
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  text-align: center;
+  gap: .26em;
+}
+
+.social-profile__dock .social-profile__nav-label {
+  font-size: .53em;
+}
+
+.social-profile__cover {
+  position: relative;
+  height: var(--profile-cover-height);
+  overflow: hidden;
+  background: var(--profile-tint);
+}
+
+.social-profile--channel .social-profile__cover {
+  margin: .68em var(--profile-gutter) 0;
+  border-radius: .53em;
+}
+
+.social-profile__identity {
+  display: grid;
+  position: relative;
+  align-items: start;
+  align-content: start;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "avatar name actions" "avatar metrics metrics" "avatar about about";
+  column-gap: 1.05em;
+  row-gap: .32em;
+  padding: .9em var(--profile-gutter) .78em;
+  background: color-mix(in srgb, var(--profile-tint) 12%, var(--profile-paper));
+}
+
+.social-profile__portrait {
+  grid-area: avatar;
+  width: var(--profile-avatar-size);
+  height: var(--profile-avatar-size);
+  align-self: start;
+}
+
+.social-profile__avatar {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 22%, var(--profile-paper) 3%, var(--profile-tint) 56%, color-mix(in srgb, var(--profile-accent) 24%, var(--profile-tint)));
+  color: var(--profile-accent);
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+
+.social-profile__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.social-profile__portrait .social-profile__avatar {
+  border: .15em solid var(--profile-paper);
+  box-shadow: 0 .05em .25em color-mix(in srgb, var(--profile-accent) 27%, transparent);
+}
+
+.social-profile__portrait .social-profile__avatar span {
+  font-size: 1.25em;
+}
+
+.social-profile[data-cover="true"]:is(.social-profile--page, .social-profile--feed) .social-profile__portrait {
+  margin-top: calc(var(--profile-avatar-size) * -.53);
+}
+
+.social-profile__name {
+  grid-area: name;
+  align-self: center;
+  min-width: 0;
+}
+
+.social-profile__name h2 {
+  font-size: 1.82em;
+  line-height: 1.02;
+  font-weight: 760;
+  letter-spacing: -.048em;
+  overflow-wrap: anywhere;
+}
+
+.social-profile__name p {
+  margin-top: .2em;
+  color: var(--profile-muted);
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+
+.social-profile__metrics {
+  grid-area: metrics;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25em 1em;
+  color: var(--profile-muted);
+  font-size: .81em;
+}
+
+.social-profile__metrics div {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: baseline;
+  gap: .28em;
+}
+
+.social-profile__metrics dd {
+  color: var(--profile-ink);
+  font-weight: 720;
+}
+
+.social-profile__actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-self: center;
+  gap: .33em;
+  max-width: 100%;
+}
+
+.social-profile__action {
+  position: relative;
+  flex: 1 0 5.3em;
+  width: 5.3em;
+  height: 1.95em;
+  max-width: 100%;
+  border-radius: .42em;
+  box-shadow: 0 0 0 .14em color-mix(in srgb, var(--profile-accent) calc(var(--profile-focus, 0) * 63%), transparent);
+}
+
+.social-profile__action button {
+  width: 100%;
+  height: 100% !important;
+  border-radius: .42em !important;
+  padding-inline: .24em !important;
+  font-size: .76em !important;
+  font-weight: 670 !important;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.social-profile__action--more {
+  flex: 0 0 3.2em;
+  width: 3.2em;
+}
+
+.social-profile__about {
+  grid-area: about;
+  min-width: 0;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--profile-muted);
+  background: color-mix(in srgb, var(--profile-tint) calc(var(--profile-focus, 0) * 100%), transparent);
+  border-radius: .23em;
+  font-size: .9em;
+  overflow-wrap: anywhere;
+}
+
+.social-profile__about strong {
+  display: block;
+  color: var(--profile-ink);
+  margin-bottom: .14em;
+}
+
+.social-profile__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .27em;
+  margin-top: .28em !important;
+  color: var(--profile-accent);
+  font-weight: 630;
+  background: color-mix(in srgb, var(--profile-tint) calc(var(--profile-focus, 0) * 100%), transparent);
+  border-radius: .3em;
+  overflow-wrap: anywhere;
+}
+
+.social-profile--feed .social-profile__identity {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "avatar actions" "name name" "about about" "metrics metrics";
+}
+
+.social-profile--feed .social-profile__actions {
+  justify-self: end;
+}
+
+.social-profile--desktop.social-profile--feed {
+  --profile-cover-height: 6.5em;
+}
+
+.social-profile--desktop.social-profile--feed .social-profile__identity {
+  padding-block: .72em .64em;
+}
+
+.social-profile--channel .social-profile__identity,
+.social-profile--desktop[data-platform="linkedin"] .social-profile__identity {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "avatar name" "avatar metrics" "avatar about" "avatar actions";
+}
+
+.social-profile--channel .social-profile__actions,
+.social-profile--desktop[data-platform="linkedin"] .social-profile__actions,
+.social-profile--desktop[data-platform="tiktok"] .social-profile__actions {
+  justify-self: start;
+  margin-top: .24em;
+}
+
+.social-profile--desktop[data-platform="linkedin"] .social-profile__identity {
+  grid-template-areas: "avatar name" "avatar metrics" "avatar about" "actions actions";
+}
+
+.social-profile--desktop[data-platform="tiktok"] .social-profile__identity {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "avatar name" "avatar actions" "avatar metrics" "avatar about";
+}
+
+.social-profile--desktop[data-platform="instagram"] .social-profile__identity {
+  grid-template-columns: auto auto minmax(0, 1fr);
+}
+
+.social-profile--desktop[data-platform="instagram"] .social-profile__actions {
+  justify-self: start;
+}
+
+.social-profile[data-platform="instagram"] .social-profile__portrait .social-profile__avatar {
+  border: .16em solid transparent;
+  background: linear-gradient(var(--profile-tint), var(--profile-tint)) padding-box,
+    linear-gradient(150deg, #845787, #b45a65 54%, #d49a57) border-box;
+}
+
+.social-profile--mobile .social-profile__identity {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "avatar" "name" "metrics" "about" "actions";
+  gap: .28em .5em;
+}
+
+.social-profile--mobile .social-profile__name h2 {
+  font-size: 1.47em;
+}
+
+.social-profile--mobile .social-profile__actions {
+  margin-top: .24em;
+}
+
+.social-profile--mobile[data-platform="facebook"] .social-profile__identity,
+.social-profile--mobile[data-platform="tiktok"] .social-profile__identity {
+  text-align: center;
+  justify-items: center;
+}
+
+.social-profile--mobile[data-platform="facebook"] .social-profile__identity {
+  --profile-avatar-size: 4.55em;
+  grid-template-areas: "avatar" "name" "about" "metrics" "actions";
+}
+
+.social-profile--mobile[data-platform="facebook"] .social-profile__actions,
+.social-profile--mobile[data-platform="bluesky"] .social-profile__actions,
+.social-profile--mobile[data-platform="tiktok"] .social-profile__actions {
+  width: 100%;
+}
+
+.social-profile--mobile[data-platform="facebook"] .social-profile__actions[data-secondary="true"] .social-profile__action--primary {
+  flex-basis: 100%;
+}
+
+.social-profile--mobile[data-platform="instagram"] .social-profile__identity {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "avatar metrics" "about about" "actions actions";
+  column-gap: .7em;
+}
+
+.social-profile--mobile[data-platform="instagram"] .social-profile__metrics,
+.social-profile--mobile[data-platform="tiktok"] .social-profile__metrics {
+  display: flex;
+  justify-content: space-evenly;
+  align-self: center;
+  gap: .25em .44em;
+  text-align: center;
+}
+
+.social-profile--mobile[data-platform="instagram"] .social-profile__metrics div,
+.social-profile--mobile[data-platform="tiktok"] .social-profile__metrics div {
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 0;
+}
+
+.social-profile--mobile[data-platform="tiktok"] .social-profile__identity {
+  grid-template-areas: "avatar" "name" "metrics" "actions" "about";
+}
+
+.social-profile--mobile[data-platform="youtube"] .social-profile__identity {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "avatar name" "avatar metrics" "about about" "actions actions";
+}
+
+.social-profile--mobile[data-platform="youtube"] .social-profile__actions {
+  width: min(100%, 12em);
+}
+
+.social-profile--mobile[data-platform="linkedin"] .social-profile__actions {
+  justify-self: start;
+}
+
+.social-profile--mobile[data-platform="x"] .social-profile__identity {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "avatar actions" "name name" "about about" "metrics metrics";
+}
+
+.social-profile--mobile[data-platform="bluesky"] .social-profile__identity {
+  grid-template-areas: "avatar" "name" "about" "metrics" "actions";
+}
+
+.social-profile--mobile[data-platform="bluesky"] .social-profile__actions {
+  justify-self: stretch;
+}
+
+.social-profile__highlights {
+  display: flex;
+  gap: .46em .88em;
+  flex-wrap: wrap;
+  padding: .28em var(--profile-gutter) .76em;
+}
+
+.social-profile__highlights figure {
+  width: 3.4em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.social-profile__highlights :is(img, span) {
+  display: grid;
+  place-items: center;
+  width: 2.65em;
+  height: 2.65em;
+  margin: 0 auto .28em;
+  border: .12em solid var(--profile-tint);
+  border-radius: 50%;
+  background: var(--profile-tint);
+  object-fit: cover;
+}
+
+.social-profile__highlights figcaption {
+  font-size: .66em;
+}
+
+.social-profile__tabs {
+  --remocn-tabs-height: 2.8em;
+  padding-inline: var(--profile-gutter);
+  border-top: 1px solid var(--profile-line);
+  background: color-mix(in srgb, var(--profile-tint) calc(var(--profile-focus, 0) * 75%), var(--profile-paper));
+  font-size: .88em;
+}
+
+.social-profile__body {
+  padding: .68em var(--profile-gutter) .86em;
+}
+
+.social-profile--page .social-profile__body {
+  display: grid;
+  gap: .65em;
+  background: color-mix(in srgb, var(--profile-tint) 36%, var(--profile-paper));
+}
+
+.social-profile__about-card {
+  box-sizing: border-box;
+  padding: .72em;
+  border: 1px solid var(--profile-line);
+  box-shadow: inset 0 0 0 .12em color-mix(in srgb, var(--profile-accent) calc(var(--profile-focus, 0) * 48%), transparent);
+  color: var(--profile-muted);
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+
+.social-profile--desktop .social-profile__about-card {
+  min-height: 7em;
+}
+
+.social-profile__about-card h3,
+.social-profile__card-heading {
+  margin-bottom: .28em !important;
+  color: var(--profile-ink);
+  font-size: 1.04em;
+  font-weight: 720;
+  letter-spacing: -.022em;
+}
+
+.social-profile__media-source {
+  margin: 0 0 .44em !important;
+  color: var(--profile-muted);
+  font-size: .67em;
+}
+
+.social-profile__item {
+  min-width: 0;
+  border: 1px solid var(--profile-line);
+}
+
+.social-profile__item figcaption {
+  padding: .42em .68em;
+  font-size: .83em;
+  overflow-wrap: anywhere;
+}
+
+.social-profile__item figcaption strong {
+  font-weight: 680;
+}
+
+.social-profile__item figcaption p {
+  margin-top: .25em;
+  color: var(--profile-muted);
+}
+
+.social-profile--gallery .social-profile__item figcaption {
+  font-size: .69em;
+}
+
+.social-profile__author {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: .53em;
+  font-size: .85em;
+  overflow-wrap: anywhere;
+}
+
+.social-profile__author .social-profile__avatar {
+  flex: 0 0 2.27em;
+  height: 2.27em;
+  font-size: .8em;
+}
+
+.social-profile__author p {
+  color: var(--profile-muted);
+  font-size: .83em;
+}
+
+.social-profile__media-image {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.social-profile__media-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.social-profile__duration {
+  position: absolute;
+  right: .44em;
+  bottom: .42em;
+  padding: .15em .38em;
+  border-radius: .26em;
+  background: #19202be0;
+  color: #fff;
+  font-size: .72em;
+  font-weight: 680;
+}
+
+.social-profile--gallery .social-profile__media-image {
+  aspect-ratio: 1;
+}
+
+.social-profile--desktop[data-platform="instagram"] .social-profile__media-image {
+  aspect-ratio: 9 / 8;
+}
+
+.social-profile--mobile .social-profile__media-source {
+  margin-bottom: .38em !important;
+}
+
+.social-profile[data-platform="tiktok"] .social-profile__media-image {
+  aspect-ratio: 4 / 5;
+}
+
+.social-profile--desktop[data-platform="tiktok"] .social-profile__media-image {
+  aspect-ratio: 9 / 10;
+}
+
+:is(.social-profile--page, .social-profile--feed) .social-profile__item {
+  display: flex;
+  flex-direction: column;
+  gap: .32em;
+  padding: .65em;
+}
+
+:is(.social-profile--page, .social-profile--feed) .social-profile__item figcaption {
+  padding: 0;
+}
+
+:is(.social-profile--page, .social-profile--feed) .social-profile__media-image {
+  aspect-ratio: 3 / 1;
+  border-radius: .38em;
+}
+
+.social-profile--feed .social-profile__item > :is(figcaption, .social-profile__media-image) {
+  margin-inline-start: 2em;
+  width: auto;
+}
+
+.social-profile--desktop.social-profile--feed .social-profile__media-image {
+  aspect-ratio: 4.6 / 1;
+}
+
+.social-profile--desktop[data-platform="linkedin"] .social-profile__media-image {
+  aspect-ratio: 4 / 1;
+}
+
+.social-profile--mobile:is(.social-profile--page, .social-profile--feed) .social-profile__media-image {
+  aspect-ratio: 2.4 / 1;
+}
+
+.social-profile--desktop.social-profile--channel .social-profile__item:has(.social-profile__media-image) {
+  display: grid;
+  grid-template-columns: minmax(0, .46fr) minmax(0, .54fr);
+  align-items: start;
+}
+
+.social-profile--desktop.social-profile--channel .social-profile__media-image {
+  aspect-ratio: 2.15 / 1;
+}
+
+.social-profile--channel .social-profile__item-note {
+  font-size: .83em;
+}
+
+@container (width < 760px) {
+  .social-profile--desktop .social-profile__toolbar-nav {
+    gap: .2em;
+  }
+
+  .social-profile--desktop[data-platform="linkedin"] .social-profile__toolbar-nav .social-profile__nav-label {
+    display: none;
+  }
+
+  .social-profile--desktop[data-platform="instagram"] .social-profile__identity {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "avatar name" "avatar metrics" "avatar about" "avatar actions";
+  }
+}
